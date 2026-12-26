@@ -9,10 +9,12 @@ import RegistrationForm from './components/RegistrationForm'
 import Dashboard from './components/Dashboard'
 import Counter from './components/Counter'
 import Todo from './components/Todo'
-import Products from './components/Products'
 import Accordian from './components/Accordian'
 import Tabs from './components/Tabs'
 import Modal from './components/Modal'
+import Carousel from './components/Carousel'
+import SearchFilter from './components/SearchFilter'
+import StarRating from './components/StarRating'
 
 
 function App() {
@@ -27,10 +29,12 @@ function App() {
         <Route path='/dashboard' element={<Dashboard/>}/>
         <Route path='/counter' element={<Counter/>}/>
         <Route path='/todo' element={<Todo/>}/>
-        <Route path='/products' element={<Products/>}/>
+        <Route path='/search-filter' element={<SearchFilter/>}/>
         <Route path='/accordian' element={<Accordian/>}/>
         <Route path='/tabs' element={<Tabs/>}/>
         <Route path='/modal' element={<Modal/>}/>
+        <Route path='/carousel' element={<Carousel/>}/>
+        <Route path='/star-rating' element={<StarRating/>}/>
       </Routes>
     </BrowserRouter>
   )

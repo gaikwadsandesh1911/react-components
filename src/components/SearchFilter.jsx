@@ -19,7 +19,7 @@ const categories = [
   ...new Set(products.map((product) => product.category)),
 ];
 
-export default function Products() {
+export default function SearchFilter() {
   
   const [search, setSearch] = useState("");
 
