@@ -11,10 +11,10 @@ import Counter from './components/Counter'
 import Todo from './components/Todo'
 import Accordian from './components/Accordian'
 import Tabs from './components/Tabs'
-import Modal from './components/Modal'
 import Carousel from './components/Carousel'
 import SearchFilter from './components/SearchFilter'
 import StarRating from './components/StarRating'
+import InfiniteScroll from './components/InfiniteScroll'
 
 
 function App() {
@@ -32,9 +32,9 @@ function App() {
         <Route path='/search-filter' element={<SearchFilter/>}/>
         <Route path='/accordian' element={<Accordian/>}/>
         <Route path='/tabs' element={<Tabs/>}/>
-        <Route path='/modal' element={<Modal/>}/>
         <Route path='/carousel' element={<Carousel/>}/>
         <Route path='/star-rating' element={<StarRating/>}/>
+        <Route path='/infinite-scroll' element={<InfiniteScroll/>}/>
       </Routes>
     </BrowserRouter>
   )

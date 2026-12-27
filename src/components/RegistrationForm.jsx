@@ -1,8 +1,18 @@
+import { useToast } from "../context/toast/useToast";
+
 export default function RegistrationForm() {
+
+  const {showToast} = useToast();
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    showToast("Register successfullly...");
+  };
+
   return (
     <div className="py-10 px-2">
-      <div className="max-w-sm w-full mx-auto border border-gray-300 rounded-lg bg-gray-50 p-4">
-        <form>
+      <div className="max-w-md w-full mx-auto border border-gray-300 rounded-lg bg-gray-50 p-4">
+        <form onSubmit={handleSubmit}>
 
           <div className="text-center">
             <h1 className="text-2xl">Sign up</h1>
@@ -15,6 +25,7 @@ export default function RegistrationForm() {
             </label>
             <input
               type="text"
+              placeholder="Sandesh Gaikwad"
               className="border rounded-lg outline-none px-4 py-1 w-full "
             />
           </div>
@@ -26,6 +37,7 @@ export default function RegistrationForm() {
               </label>
               <input
                 type="email"
+                placeholder="example@gmail.com"
                 className="border rounded-lg outline-none px-4 py-1 w-full"
               />
             </div>
@@ -41,7 +53,7 @@ export default function RegistrationForm() {
           </div>
 
           <div className="mb-5">
-            <button className="border rounded-lg px-4 py-1.5 w-full bg-blue-600 hover:bg-blue-700 transition-all duration-200 text-white text-lg font-semibold">Register</button>
+            <button className="cursor-pointer rounded-lg px-4 py-1.5 w-full bg-blue-600 hover:bg-blue-700 transition-all duration-300 text-white text-lg font-semibold">Register</button>
           </div>
 
         </form>

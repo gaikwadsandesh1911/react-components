@@ -13,8 +13,8 @@ export default function StarRating() {
             key={star}
             className={`text-4xl ${star <= (hover || rating) ? "text-yellow-400" : "text-gray-300"}`}
             onClick={() => setRating((prev) => (prev === star ? 0 : star))}
-            onMouseEnter={()=>setHover(star)}
-            onMouseLeave={()=>setHover(0)}
+            onMouseEnter={() => setHover(star)}
+            onMouseLeave={() => setHover(0)}
           >
             ★
           </button>
