@@ -9,7 +9,7 @@ export default function Home() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsModalOpen(true);
-    }, 20000);
+    }, 10000);
 
     return () => {
       clearTimeout(timer);

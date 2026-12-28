@@ -27,6 +27,8 @@ export default function SearchFilter() {
 
   const [sortOrder, setSortOrder] = useState("default");
 
+  
+
   // search + category
   const filteredProducts = products.filter((product) => {
     // search on name and category
@@ -38,6 +40,7 @@ export default function SearchFilter() {
 
     return matchedSearch && matchedCategory;
   });
+
 
   // sort filtered product
   const sortedProducts = filteredProducts.sort((a, b) => {

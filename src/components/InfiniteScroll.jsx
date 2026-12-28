@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 
 export default function InfiniteScroll() {
-
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [posts, setPosts] = useState([]);
@@ -11,6 +10,7 @@ export default function InfiniteScroll() {
 
   const fetchPosts = async () => {
     if (loading || !hasMore) return;
+
     setLoading(true);
     setError(null);
     try {
@@ -21,6 +21,7 @@ export default function InfiniteScroll() {
         throw new Error("something went wrong");
       }
       const data = await res.json();
+
       if (data.length === 0) {
         setHasMore(false);
       } else {
@@ -29,26 +30,27 @@ export default function InfiniteScroll() {
       }
     } catch (error) {
       console.error(error);
-      setError( error.message ||  "something went wrong");
-    }finally{
-        setLoading(false)
+      setError(error.message || "something went wrong");
+    } finally {
+      setLoading(false);
     }
   };
 
-//   as component load
+  //   as component load
   useEffect(() => {
     fetchPosts();
   }, []);
 
-//   when we scroll 
+  //   when we scroll
   useEffect(() => {
-
     const handleScroll = () => {
-    
       const scrolledFromTop = window.scrollY;
       const windowHeight = window.innerHeight;
       const docHeight = document.documentElement.scrollHeight;
+      // document.documentElement →   The HTML root element (<html>)
+      // .scrollHeight →  The total content height, including content outside the visible screen.
 
+      //   - 100 means start fetching the next posts when the user is 100px away from the bottom of the page.
       if (scrolledFromTop + windowHeight >= docHeight - 100) {
         fetchPosts();
       }
@@ -59,7 +61,7 @@ export default function InfiniteScroll() {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [page, hasMore, loading, fetchPosts]);
+  }, [page, hasMore, loading]);
 
   return (
     <div className="max-w-2xl mx-auto p-4">
